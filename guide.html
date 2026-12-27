@@ -3,8 +3,8 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#101114;color:#f6f4ef;font:16px/1.8 system-ui}main{max-width:740px;margin:auto;padding:28px 6% 64px} @media(min-width:800px){main{padding-inline:30px}}
 nav,figure{display:flex;align-items:center;justify-content:space-between}nav{border-bottom:1px solid #393a3f;padding-bottom:20px}a,small,em{color:#ff946f;text-decoration:none;font-style:normal}a:hover{text-decoration:underline}header{margin:46px 0 28px}h1{font-size:clamp(29px,5vw,44px);line-height:1.25;letter-spacing:-.04em;margin:12px 0}p{color:#c7c8ce;margin:8px 0}figure{margin:24px 0;padding:22px 12px;background:#202126;border-radius:18px;text-align:center}figure span{flex:1;color:#a7a9b0;font-size:13px}i{display:block;width:30px;height:30px;border-radius:50%;margin:8px auto;background:#34353a;line-height:30px;font-style:normal}i:not(:empty){background:#ff805d;color:#201412;font-weight:bold}h2{font-size:20px;margin:32px 0 8px}em{margin-right:12px}details{padding:13px 0;border-top:1px solid #35363a}summary{cursor:pointer}footer{margin-top:38px;font-size:14px}
-</style></head><body>
-<main><nav><b>◴　日律 DayPulse</b><a href="https://ros-studio-dev.github.io/daypulse-app/">打开日律 ↗</a></nav>
+#privacy{font-size:14px}button{background:#242529;border:1px solid #71727a;border-radius:10px;color:white;font:inherit;padding:10px 22px;cursor:pointer}#placement{margin:48px 0}ins[data-ad-status="unfilled"]{display:none!important}</style></head><body>
+<main><nav><b>◴　日律 DayPulse</b><a href="https://ros-studio-dev.github.io/daypulse-app/">打开日律 ↗</a></nav><small><a href="#privacy">本页广告与隐私</a></small>
 <header><small>使用指南　 /　习惯与专注</small><h1>用日律安排一周阅读</h1><p>想每周读三次书，却没法保证每天都有空？先给一周留三个阅读时段，每次只安排 15 分钟。下面以周一、周三和周六为例。</p></header>
 <figure aria-label="示例计划，周一、周三、周六各读十五分钟"><span>一<i>15</i></span><span>二<i></i></span><span>三<i>15</i></span><span>四<i></i></span><span>五<i></i></span><span>六<i>15</i></span><span>日<i></i></span></figure>
 <h2><em>01</em>先选频率</h2><p>在「今日」点右上角的加号，新建「读书」。如果课表每周都变，选「每周固定次数」，设为 3 次。这样周三临时有事，周四也能补上。如果你想在固定的日子收到任务，就选「每周指定日期」，勾选周一、周三和周六。</p>
@@ -13,5 +13,43 @@ nav,figure{display:flex;align-items:center;justify-content:space-between}nav{bor
 <h2><em>04</em>周末只调整一件事</h2><p>打开「统计」，从近 15 周的活动热力图找出经常有空的日子，再对照本周读书次数。如果三次都完成得很轻松，下周可以把其中一次延长到 25 分钟。如果只读了一次，先把时段挪到更空闲的那天，保持每次 15 分钟。</p>
 <h2>常见问题</h2><details><summary>为什么有专注记录，读书却没有打卡？</summary><p>先确认本轮选的是「专注」，并且关联了「读书」。选择「不关联（自由专注）」时，日律不会替你指定习惯。检查自动计入开关后，再决定是否需要手动补记。</p></details>
 <details><summary>休息时间也算阅读吗？</summary><p>短休息和长休息都不会自动计入关联习惯。准备继续读时，切回「专注」，检查关联的习惯名称再开始。</p></details>
-<!-- 广告接入待确认。此页不加载第三方脚本。 -->
+<section id="privacy" aria-label="指南页广告隐私说明">
+<h2>本页广告与隐私</h2>
+<p>你可以选择是否在这篇指南中加载 Google AdSense 广告。拒绝不影响阅读，也不影响日律应用。选择仅对本次页面有效。</p>
+<p>允许后，Google 及其广告合作伙伴可能接收 IP 地址、页面网址和设备信息，并使用 Cookie 或类似标识符来投放、个性化和衡量广告。你可以随时撤回并重新载入本页，已存的 Cookie 可在浏览器中清除。</p>
+<p><a href="https://policies.google.com/technologies/partner-sites" rel="noreferrer">Google 如何使用数据</a> · <a href="https://myadcenter.google.com/" rel="noreferrer">广告偏好设置</a> · <a href="https://optout.aboutads.info/" rel="noreferrer">第三方广告选择</a></p>
+<p id="choices"><button id="no">拒绝</button> <button id="yes">允许</button></p>
+<p id="notice" role="status"></p><button id="reset" hidden>更改选择并重新加载</button>
+</section>
+<aside id="placement" aria-label="广告" hidden>
+<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-6373952216873995" data-ad-slot="3494303972" data-ad-format="auto" data-full-width-responsive="true"></ins>
+</aside>
+<script>
+const byId = id => document.getElementById(id);
+byId('reset').onclick = () => location.reload();
+function choose(allow) {
+  byId('choices').hidden = true;
+  byId('reset').hidden = false;
+  byId('notice').textContent = allow ? '已允许本页请求广告。' : '本次不加载广告。';
+  if (!allow || location.hostname !== 'ros-studio-dev.github.io' ||
+      location.protocol !== 'https:' || navigator.globalPrivacyControl) {
+    if (allow) byId('notice').textContent = '当前环境不加载广告。';
+    return;
+  }
+  const loader = document.createElement('script');
+  loader.async = true;
+  loader.crossOrigin = 'anonymous';
+  loader.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6373952216873995';
+  loader.onerror = () => {
+    byId('placement').hidden = true;
+    byId('notice').textContent = '广告未加载，你可以继续阅读。';
+  };
+  byId('placement').hidden = false;
+  (window.adsbygoogle = window.adsbygoogle || []).push({});
+  document.head.append(loader);
+}
+byId('yes').onclick = () => choose(true);
+byId('no').onclick = () => choose(false);
+</script>
+
 <footer><a href="https://ros-studio-dev.github.io/">日律官网</a>　·　<a href="https://ros-studio-dev.github.io/daypulse-support/privacy-policy.html">应用隐私政策</a></footer></main></body></html>
